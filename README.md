@@ -4,7 +4,7 @@
 
 **Student ID:** 22460433
 
-GitHub Respository: https://github.com/owusualex919-ship-it/dcit201-assignment1-java-22460433
+**GitHub Repository:** [View my repository](https://github.com/owusualex919-ship-it/dcit201-assignment1-java-22460433)
 
 ## Question 1: Encapsulation
 
@@ -35,4 +35,4 @@ Alexander Jane (024****567): GHS 4000.00
 Junior Owus (055****567): GHS 1000.00
 ```
 
-The output shows that the wallet successfully performs valid transactions and rejects invalid operations. It also confirms that the PIN and phone number validations work as expected, and that wallet details are displayed with masked phone numbers and balances formatted to two decimal places.
+The output shows that the wallet successfully performs valid transactions and rejects invalid operations. It also confirms that the PIN and phone number validations work as expected, and that wallet details are displayed with masked phone numbers and balances formatted to two fd places.
