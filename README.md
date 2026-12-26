@@ -36,3 +36,58 @@ Junior Owus (055****567): GHS 1000.00
 ```
 
 The output shows that the wallet successfully performs valid transactions and rejects invalid operations. It also confirms that the PIN and phone number validations work as expected, and that wallet details are displayed with masked phone numbers and balances formatted to two fd places.
+
+
+
+## Question 2: Inheritance (Transport Fares)
+
+### Class Hierarchy
+
+```text
+Vehicle
+├── Trotro
+├── Taxi
+└── IntercityBus
+    └── VipBus
+```
+
+### Compiler Error: Overriding a Final Method
+
+I tried to override `getRegistrationNumber()` in `Taxi`, but the compiler rejected it.
+
+**Compiler error:**
+
+```text
+Taxi.java:33: error: getRegistrationNumber() in Taxi cannot override getRegistrationNumber() in Vehicle
+public String getRegistrationNumber() {
+              ^
+  overridden method is final
+1 error
+```
+
+**Explanation:**
+
+The method `getRegistrationNumber()` in `Vehicle` is declared `final`. In Java, a final method cannot be overridden by a subclass. Therefore, `Taxi` cannot provide its own version of this method. It can still use the inherited method to access the registration number.
+
+### Test Output
+
+The program was tested using one object of each vehicle type stored in a `Vehicle[]` array. Each vehicle's details and fare for a 20 km trip were printed.
+
+```text
+Reg: GR-1234-24 | Capacity: 15
+Fare for 20 km: GHS 40.0
+--------------------------------
+Reg: GR-5678-24 | Capacity: 18 | Route: Accra-Kasoa
+Fare for 20 km: GHS 24.0
+--------------------------------
+Reg: GR-9012-24 | Capacity: 4 | A/C: true
+Fare for 20 km: GHS 50.4
+--------------------------------
+Reg: GR-3456-24 | Capacity: 45 | Company: STC
+Fare for 20 km: GHS 50.0
+--------------------------------
+Reg: GR-7890-24 | Capacity: 50 | Company: VIP Jeoun | Wi-Fi: true
+Fare for 20 km: GHS 90.0
+--------------------------------
+```
+
