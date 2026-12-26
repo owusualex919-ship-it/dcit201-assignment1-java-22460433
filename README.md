@@ -35,7 +35,7 @@ Alexander Jane (024****567): GHS 4000.00
 Junior Owus (055****567): GHS 1000.00
 ```
 
-The output shows that the wallet successfully performs valid transactions and rejects invalid operations. It also confirms that the PIN and phone number validations work as expected, and that wallet details are displayed with masked phone numbers and balances formatted to two fd places.
+The output shows that the wallet successfully performs valid transactions and rejects invalid operations. It also confirms that the PIN and phone number validations work as expected, and that wallet details are displayed with masked phone numbers and balances formatted to two decimal places.
 
 
 
