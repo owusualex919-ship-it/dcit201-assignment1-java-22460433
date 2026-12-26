@@ -6,16 +6,33 @@
 
 **GitHub Repository:** [View my repository](https://github.com/owusualex919-ship-it/dcit201-assignment1-java-22460433)
 
-## Question 1: Encapsulation
+---
 
-### Why is there no setBalance() and no getPin()?
+## Question 1: Encapsulation (Mobile Money Wallet)
+
+### Why is there no `setBalance()` and no `getPin()`?
 
 There is no `setBalance()` because the balance should only change through methods that check the wallet's rules, such as deposit, withdrawal and transfer. There is no `getPin()` because the PIN is private and should not be exposed to other classes.
 
 If `balance` were public, other classes could change it directly without following the wallet's rules. This could lead to incorrect balances and unauthorized changes.
 
+### How to Compile and Run
 
-## Test Output
+Open PowerShell in the main project folder and run:
+
+**Compile:**
+
+```powershell
+& "C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot\bin\javac.exe" .\q1-encapsulation\MoMoWallet.java .\q1-encapsulation\WalletTest.java
+```
+
+**Run:**
+
+```powershell
+& "C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot\bin\java.exe" -cp .\q1-encapsulation WalletTest
+```
+
+### Test Output
 
 The following output was obtained after running the wallet tests:
 
@@ -37,7 +54,7 @@ Junior Owus (055****567): GHS 1000.00
 
 The output shows that the wallet successfully performs valid transactions and rejects invalid operations. It also confirms that the PIN and phone number validations work as expected, and that wallet details are displayed with masked phone numbers and balances formatted to two decimal places.
 
-
+---
 
 ## Question 2: Inheritance (Transport Fares)
 
@@ -69,6 +86,22 @@ public String getRegistrationNumber() {
 
 The method `getRegistrationNumber()` in `Vehicle` is declared `final`. In Java, a final method cannot be overridden by a subclass. Therefore, `Taxi` cannot provide its own version of this method. It can still use the inherited method to access the registration number.
 
+### How to Compile and Run
+
+Open PowerShell in the main project folder and run:
+
+**Compile:**
+
+```powershell
+& "C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot\bin\javac.exe" .\q2-inheritance\Vehicle.java .\q2-inheritance\Trotro.java .\q2-inheritance\Taxi.java .\q2-inheritance\IntercityBus.java .\q2-inheritance\VipBus.java .\q2-inheritance\VehicleTest.java
+```
+
+**Run:**
+
+```powershell
+& "C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot\bin\java.exe" -cp .\q2-inheritance VehicleTest
+```
+
 ### Test Output
 
 The program was tested using one object of each vehicle type stored in a `Vehicle[]` array. Each vehicle's details and fare for a 20 km trip were printed.
@@ -91,3 +124,88 @@ Fare for 20 km: GHS 90.0
 --------------------------------
 ```
 
+---
+
+## Question 3: Polymorphism (Staff Payroll)
+
+### Class Hierarchy
+
+```text
+Employee
+├── HourlyEmployee
+├── CommissionEmployee
+└── Intern
+```
+
+### Compile-Time Polymorphism
+
+Compile-time polymorphism is demonstrated by the two overloaded `calculateBonus()` methods in the `Payroll` class.
+
+- `calculateBonus(Employee e)` calculates a bonus of 10% of the employee's pay.
+- `calculateBonus(Employee e, double percent)` calculates a bonus using the percentage supplied.
+
+Java selects the appropriate method based on the number of arguments passed to it.
+
+### Runtime Polymorphism
+
+Runtime polymorphism is demonstrated by the overridden `calculatePay()` and `getRole()` methods in the employee subclasses.
+
+The `toString()` method in `Employee` calls `getRole()` and `calculatePay()`. When an employee object is printed, Java uses the actual object's overridden methods to display the correct role and pay.
+
+### Why Each Employee Prints the Correct Role in an `Employee[]` Array
+
+The `Employee[]` array can store `Employee`, `HourlyEmployee`, `CommissionEmployee` and `Intern` objects because all these classes are related through inheritance.
+
+When `getRole()` or `calculatePay()` is called, Java uses the actual object's class to select the appropriate overridden method. Therefore, each employee displays the correct role and calculates pay according to its own rules, even though the array type is `Employee[]`.
+
+### Payroll Calculations
+
+- **Salaried employee:** Receives the monthly salary.
+- **Hourly employee:** Receives the normal hourly rate for the first 160 hours and 1.5 times the rate for additional hours.
+- **Commission employee:** Receives the base salary plus sales multiplied by the commission rate.
+- **Intern:** Receives a fixed stipend of GHS 1,200.
+
+The `totalPayroll()` method adds the pay of all employees in the array. The `describe()` method uses pattern matching with `instanceof` to report the hours worked by hourly employees, the sales total of commission employees, or that the employee is on a fixed amount.
+
+### How to Compile and Run
+
+Open PowerShell in the main project folder and run:
+
+**Compile:**
+
+```powershell
+& "C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot\bin\javac.exe" .\q3-polymorphism\Employee.java .\q3-polymorphism\HourlyEmployee.java .\q3-polymorphism\CommissionEmployee.java .\q3-polymorphism\Intern.java .\q3-polymorphism\Payroll.java .\q3-polymorphism\PayrollTest.java
+```
+
+**Run:**
+
+```powershell
+& "C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot\bin\java.exe" -cp .\q3-polymorphism PayrollTest
+```
+
+### Test Output
+
+The program was tested using one object of each employee type stored in an `Employee[]` array. Each employee's details, pay, description and bonuses were printed, followed by the total payroll.
+
+```text
+Staff ID: ST001 | Name: Ama Mensah | Role: Salaried | Pay: GHS 3000.0
+Description: Ama Mensah is on a fixed amount.
+10% Bonus: GHS 300.0
+15% Bonus: GHS 450.0
+--------------------------------
+Staff ID: ST002 | Name: John Mensah | Role: Hourly | Pay: GHS 3800.0
+Description: John Mensah worked 180.0 hours.
+10% Bonus: GHS 380.0
+15% Bonus: GHS 570.0
+--------------------------------
+Staff ID: ST003 | Name: Peter Owusu | Role: Commission | Pay: GHS 2500.0
+Description: Peter Owusu sold GHS 10000.0
+10% Bonus: GHS 250.0
+15% Bonus: GHS 375.0
+--------------------------------
+Staff ID: ST004 | Name: Mary Annan | Role: Intern | Pay: GHS 1200.0
+Description: Mary Annan is on a fixed amount.
+10% Bonus: GHS 120.0
+15% Bonus: GHS 180.0
+--------------------------------
+Total Payroll: GHS 10500.0
