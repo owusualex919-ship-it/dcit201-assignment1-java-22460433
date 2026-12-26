@@ -34,8 +34,6 @@ Open PowerShell in the main project folder and run:
 
 ### Test Output
 
-The following output was obtained after running the wallet tests:
-
 ```text
 Valid deposit: true
 Invalid deposit: false
@@ -185,8 +183,6 @@ Open PowerShell in the main project folder and run:
 
 ### Test Output
 
-The program was tested using one object of each employee type stored in an `Employee[]` array. Each employee's details, pay, description and bonuses were printed, followed by the total payroll.
-
 ```text
 Staff ID: ST001 | Name: Ama Mensah | Role: Salaried | Pay: GHS 3000.0
 Description: Ama Mensah is on a fixed amount.
@@ -209,3 +205,72 @@ Description: Mary Annan is on a fixed amount.
 15% Bonus: GHS 180.0
 --------------------------------
 Total Payroll: GHS 10500.0
+```
+
+---
+
+## Question 4: Abstraction (Student Notification Service)
+
+### Compiler Error: Instantiating an Abstract Class
+
+I tried creating a `Notification` object directly using `new Notification(...)`. The compiler produced this error:
+
+```text
+NotificationTest.java:36: error: Notification is abstract; cannot be instantiated
+        Notification test = new Notification("0241234567", "Test message");
+                            ^
+1 error
+```
+
+**Explanation:**
+
+This error occurs because `Notification` is an abstract class. It contains abstract methods that must be implemented by its subclasses. Therefore, I cannot create an object of `Notification` directly. Instead, I create objects of `SmsNotification`, `EmailNotification` and `PushNotification`.
+
+### Why Notification Is an Abstract Class and Schedulable Is an Interface
+
+`Notification` is an abstract class because SMS, email and push notifications share common properties and methods, such as the recipient, message, getters and `send()` method. Each subclass provides its own implementation of `getChannel()`, `isValidRecipient()` and `getCost()`.
+
+`Schedulable` is an interface because it defines the `schedule(String dateTime)` method for classes that support scheduling. `SmsNotification` and `EmailNotification` implement this interface, while `PushNotification` does not because it is not required to support scheduling.
+
+### How to Compile and Run
+
+Open PowerShell in the main project folder and run:
+
+**Compile:**
+
+```powershell
+& "C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot\bin\javac.exe" .\q4-abstraction\Notification.java .\q4-abstraction\Schedulable.java .\q4-abstraction\SmsNotification.java .\q4-abstraction\EmailNotification.java .\q4-abstraction\PushNotification.java .\q4-abstraction\NotificationService.java .\q4-abstraction\NotificationTest.java
+```
+
+**Run:**
+
+```powershell
+& "C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot\bin\java.exe" -cp .\q4-abstraction NotificationTest
+```
+
+### Test Output
+
+The test includes a valid SMS, a valid email, a valid push notification, an SMS with an invalid recipient and an SMS message longer than 160 characters.
+
+```text
+----- SENDING NOTIFICATIONS -----
+Channel: SMS | Recipient: 0241234567 | Message: Your payment was successful. | Cost: GHS 0.05
+Channel: Email | Recipient: student@gmail.com | Message: Your admission has been approv... | Cost: GHS 0.0
+Failed: Invalid recipient.
+Channel: SMS | Recipient: 0551234567 | Message: This is a long SMS message use... | Cost: GHS 0.1
+Channel: Push | Recipient: tok_123456789 | Message: You have a new notification. | Cost: GHS 0.0
+Total Cost: GHS 0.15
+
+----- SCHEDULING NOTIFICATIONS -----
+SMS notification scheduled for 2026-12-26 10:00 AM
+Email notification scheduled for 2026-12-26 10:00 AM
+SMS notification scheduled for 2026-12-26 10:00 AM
+```
+
+The output shows that valid notifications are sent, invalid recipients are rejected, SMS costs depend on message length, and valid notifications that support scheduling are scheduled. Push notifications are not scheduled because `PushNotification` does not implement `Schedulable`.
+
+---
+
+## AI Usage Statement
+
+I used ChatGPT to explain Java concepts, help me understand compiler errors, troubleshoot problems during testing, and assist with drafting and revising parts of the code and README. I reviewed the code, ran the programs and checked their outputs as I worked through the assignment. I am responsible for understanding and explaining the submitted work.
